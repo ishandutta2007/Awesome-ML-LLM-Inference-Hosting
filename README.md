@@ -51,34 +51,34 @@ The global AI and LLM inference hosting market is estimated at **$15B–$25B+ in
 
 ## 🛠️ Open-Source GitHub Projects
 
-- **[Ollama](https://github.com/ollama/ollama)** [![GitHub stars](https://img.shields.io/github/stars/ollama/ollama?style=social&color=white)](https://github.com/ollama/ollama/stargazers)  
+- **[Ollama](https://github.com/ollama/ollama)** [![GitHub_Stars](https://img.shields.io/github/stars/ollama/ollama?style=social&color=white)](https://github.com/ollama/ollama/stargazers)  
   **Simplified local LLM runner with OpenAI-compatible API**—easy model pulling, GGUF/Safetensors support, and cross-platform execution. **Best for**: local development and small-scale deployment—accepting lower throughput than vLLM or TensorRT-LLM.
 
-- **[llama.cpp](https://github.com/ggerganov/llama.cpp)** [![GitHub stars](https://img.shields.io/github/stars/ggerganov/llama.cpp?style=social&color=white)](https://github.com/ggerganov/llama.cpp/stargazers)  
+- **[llama.cpp](https://github.com/ggerganov/llama.cpp)** [![GitHub_Stars](https://img.shields.io/github/stars/ggerganov/llama.cpp?style=social&color=white)](https://github.com/ggerganov/llama.cpp/stargazers)  
   **Efficient CPU/GPU inference with GGUF quantization**—runs LLMs on consumer hardware with quantized weights. **Performance**: on RTX 4090 with Qwen2.5-1.5B, **180 tok/s at batch 1**, **752 tok/s at batch 8**, **2,157 tok/s at batch 64** (Q4_K_M). **Critical finding**: with one request at a time, **llama.cpp delivered 2.35× the throughput of vLLM under connection reuse**—but nearly tied when each request opened a new connection. **GSM8K accuracy**: **52.4% ± 2.2%** (Q4_K_M). **Best for**: teams wanting efficient inference on consumer GPUs or CPUs with quantization—accepting that throughput depends heavily on HTTP connection handling.
 
-- **[vLLM](https://github.com/vllm-project/vllm)** [![GitHub stars](https://img.shields.io/github/stars/vllm-project/vllm?style=social&color=white)](https://github.com/vllm-project/vllm/stargazers)  
+- **[vLLM](https://github.com/vllm-project/vllm)** [![GitHub_Stars](https://img.shields.io/github/stars/vllm-project/vllm?style=social&color=white)](https://github.com/vllm-project/vllm/stargazers)  
   **High-throughput LLM serving engine**—PagedAttention for efficient KV cache management, continuous batching, and OpenAI-compatible APIs. **Concurrency behavior**: on H100 with Llama-2-7B, **80% success at concurrency 1**, **75% at concurrency 4, 8, and 16**, dropping to **66.7% at 32** and **50% at 64**. **Memory**: allocates GPU memory aggressively—**1B models may reach ~90% of total GPU memory**. **Best for**: teams wanting the most widely deployed open-source LLM serving engine with PagedAttention—accepting aggressive GPU memory allocation and strict context length limits.
 
-- **[LocalAI](https://github.com/mudler/LocalAI)** [![GitHub stars](https://img.shields.io/github/stars/mudler/LocalAI?style=social&color=white)](https://github.com/mudler/LocalAI/stargazers)  
+- **[LocalAI](https://github.com/mudler/LocalAI)** [![GitHub_Stars](https://img.shields.io/github/stars/mudler/LocalAI?style=social&color=white)](https://github.com/mudler/LocalAI/stargazers)  
   **Drop-in OpenAI-compatible REST API for local inferencing**—supports LLMs, image generation, audio, and embeddings across CPU and GPU backends without external cloud dependencies. **Best for**: self-hosted multi-modal local inference stacks.
 
-- **[SGLang](https://github.com/sgl-project/sglang)** [![GitHub stars](https://img.shields.io/github/stars/sgl-project/sglang?style=social&color=white)](https://github.com/sgl-project/sglang/stargazers)  
+- **[SGLang](https://github.com/sgl-project/sglang)** [![GitHub_Stars](https://img.shields.io/github/stars/sgl-project/sglang?style=social&color=white)](https://github.com/sgl-project/sglang/stargazers)  
   **Fast LLM serving with RadixAttention for prefix caching**—moderate memory usage (**~40% of GPU memory for 7B models**). **Concurrency**: maintains **>70% success rates at lower concurrencies (1, 4, 8)** on A6000, but **almost no valid responses beyond concurrency 16**. **Requires**: additional Python server implementation. **Best for**: teams wanting prefix caching and efficient serving at moderate concurrency—accepting that high-concurrency stability is limited.
 
-- **[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)** [![GitHub stars](https://img.shields.io/github/stars/NVIDIA/TensorRT-LLM?style=social&color=white)](https://github.com/NVIDIA/TensorRT-LLM/stargazers)  
+- **[TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)** [![GitHub_Stars](https://img.shields.io/github/stars/NVIDIA/TensorRT-LLM?style=social&color=white)](https://github.com/NVIDIA/TensorRT-LLM/stargazers)  
   **NVIDIA's LLM inference library**—optimized for NVIDIA GPUs with TensorRT compilation. **Concurrency**: **85.7% success at concurrency 1**, **89.2% at 4**, **87.7% at 8**, **78.5% at 16**, **68.6% at 32**, **67.2% at 64** on H100 with Llama-2-7B—more stable at high concurrency than vLLM or TGI. **Memory**: utilizes **full available GPU memory**. **Limitation**: supports only chat-oriented models in current evaluation. **Best for**: teams on NVIDIA GPUs wanting maximum stable concurrency—accepting full GPU memory utilization and chat-only model support.
 
-- **[TGI (Text Generation Inference)](https://github.com/huggingface/text-generation-inference)** [![GitHub stars](https://img.shields.io/github/stars/huggingface/text-generation-inference?style=social&color=white)](https://github.com/huggingface/text-generation-inference/stargazers)  
+- **[TGI (Text Generation Inference)](https://github.com/huggingface/text-generation-inference)** [![GitHub_Stars](https://img.shields.io/github/stars/huggingface/text-generation-inference?style=social&color=white)](https://github.com/huggingface/text-generation-inference/stargazers)  
   **Hugging Face's LLM serving toolkit**—prefix caching and FlashInfer optimizations. **Concurrency**: **83.3% at concurrency 1**, **87.5% at 4**, **82.5% at 8**, declining to **67.1% at 16**, **56.5% at 32**, and **25% at 64** on H100 with Llama-2-7B. **Memory**: consumes **~90% of GPU memory for 8B models**. **Best for**: teams in the Hugging Face ecosystem wanting optimized serving—accepting substantial GPU memory consumption and declining high-concurrency performance.
 
-- **[NVIDIA Triton Inference Server](https://github.com/triton-inference-server/server)** [![GitHub stars](https://img.shields.io/github/stars/triton-inference-server/server?style=social&color=white)](https://github.com/triton-inference-server/server/stargazers)  
+- **[NVIDIA Triton Inference Server](https://github.com/triton-inference-server/server)** [![GitHub_Stars](https://img.shields.io/github/stars/triton-inference-server/server?style=social&color=white)](https://github.com/triton-inference-server/server/stargazers)  
   **Production-grade multi-framework inference server**—supports TensorRT-LLM, vLLM, PyTorch, ONNX Runtime, and dynamic batching across multi-GPU and multi-node deployments. **Best for**: enterprise ML teams standardizing heterogeneous model serving.
 
-- **[LMDeploy](https://github.com/InternLM/lmdeploy)** [![GitHub stars](https://img.shields.io/github/stars/InternLM/lmdeploy?style=social&color=white)](https://github.com/InternLM/lmdeploy/stargazers)  
+- **[LMDeploy](https://github.com/InternLM/lmdeploy)** [![GitHub_Stars](https://img.shields.io/github/stars/InternLM/lmdeploy?style=social&color=white)](https://github.com/InternLM/lmdeploy/stargazers)  
   **Efficient LLM serving toolkit**—TurboMind engine with persistent batching, KV-cache quantization, and stable capacity under increasing concurrency. **Best for**: teams wanting an additional high-performance serving option.
 
-- **[NVIDIA Dynamo](https://github.com/ai-dynamo/dynamo)** [![GitHub stars](https://img.shields.io/github/stars/ai-dynamo/dynamo?style=social&color=white)](https://github.com/ai-dynamo/dynamo/stargazers)  
+- **[NVIDIA Dynamo](https://github.com/ai-dynamo/dynamo)** [![GitHub_Stars](https://img.shields.io/github/stars/ai-dynamo/dynamo?style=social&color=white)](https://github.com/ai-dynamo/dynamo/stargazers)  
   **Open-source datacenter-scale inference orchestration**—sits above vLLM, SGLang, TensorRT-LLM, and PyTorch to coordinate multi-node inference. **Capabilities**: **disaggregated prefill/decode** (independent scaling of each phase); **KV-aware routing** (eliminates redundant prefill—**2× faster TTFT**); **KV Block Manager** (offloads KV cache GPU → CPU → SSD → remote storage); **ModelExpress** (**7× faster cold-start** via GPU-to-GPU weight streaming); **Planner** (SLA-driven autoscaling); **Grove** (K8s operator for topology-aware gang scheduling). **Performance**: **750× higher throughput** on DeepSeek-R1 on GB300 NVL72. **Best for**: teams serving LLMs across multiple GPUs or nodes needing coordinated disaggregated serving—accepting that it is an orchestration layer, not a standalone inference engine.
 
 **Frameworks for building custom systems**: For **the most widely deployed open-source LLM serving engine**, **vLLM** provides PagedAttention, continuous batching, and OpenAI-compatible APIs—accepting aggressive GPU memory allocation and concurrency limits beyond 32. For **prefix caching with moderate memory usage**, **SGLang** uses RadixAttention at ~40% GPU memory for 7B models—accepting limited high-concurrency stability. For **efficient CPU/GPU inference with quantization**, **llama.cpp** runs GGUF models on consumer hardware—with 2.35× throughput advantage over vLLM under connection reuse at single-request concurrency. For **multi-node coordinated serving**, **NVIDIA Dynamo** provides disaggregated prefill/decode, KV-aware routing, and 7× faster cold starts—sitting above vLLM, SGLang, and TensorRT-LLM. For **maximum stable concurrency on NVIDIA GPUs**, **TensorRT-LLM** maintains 67.2% success at concurrency 64—accepting full GPU memory utilization. **No open-source project matches Together AI's 200+ model catalog** or **Fireworks AI's FireAttention latency claims**—those are commercial platform capabilities.
@@ -118,3 +118,12 @@ Let's make inference hosting choices more open, concurrency-aware, and honestly 
 Thank you for exploring this curated guide to ML & LLM inference hosting! If you found this repository helpful, please consider **starring, forking, and sharing** it with your team.
 
 ☕ **[Buy me a coffee / Sponsor on GitHub](https://github.com/sponsors/ishandutta2007)**
+
+## Star History
+
+<a href="https://star-history.com/#ishandutta2007/Awesome-ML-LLM-Inference-Hosting&Timeline" align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ishandutta2007_Awesome-ML-LLM-Inference-Hosting_growth.svg">
+    <img alt="Star History Chart" src="assets/ishandutta2007_Awesome-ML-LLM-Inference-Hosting_growth.svg">
+  </picture>
+</a>
