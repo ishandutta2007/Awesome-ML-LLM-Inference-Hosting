@@ -1,6 +1,6 @@
 # Awesome-ML-LLM-Inference-Hosting
 
-# Top ML & LLM Inference Hosting Ecosystem
+## Top ML & LLM Inference Hosting Ecosystem
 
 **Curated List of SaaS Products & Open-Source GitHub Projects**  
 *Focused on Serverless GPU Platforms, Managed Inference APIs & Self-Hosted Serving Engines*  
